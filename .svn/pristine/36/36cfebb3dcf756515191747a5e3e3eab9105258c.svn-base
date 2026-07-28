@@ -1,0 +1,59 @@
+package de.uniwue.jpp.oscidrawing.io;
+
+import de.uniwue.jpp.oscidrawing.generation.pathutils.Point;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.regex.Pattern;
+
+public class PathImporter {
+    public static Optional<List<Point>> fromString(List<String> lines) {
+        Pattern pat = Pattern.compile("[-]?\\d+\\.\\d+");
+        List<Point> points = new ArrayList<>();
+        for(String line : lines){
+            int index = 0;
+            for(char s : line.toCharArray()){
+                if(s == ','){
+                    index = line.indexOf(s);
+                    System.out.println("index: " + index);
+                }
+            }
+            if(index == 0){
+                return Optional.empty();
+            }
+            String x = line.substring(0,index);
+            String y = line.substring(index+1);      //line.length()+1, da die letzte exklusiv ist
+            System.out.println("x = " + x + " y = " + y);
+            if(!pat.matcher(x).matches() || !pat.matcher(y).matches()){           // wenn es bei irgendein Punkt nicht gilt
+                return Optional.empty();
+            }
+            else{
+                Point p = new Point(Double.parseDouble(x),Double.parseDouble(y));
+                points.add(p);
+            }
+        }
+        return Optional.of(points);
+    }
+
+    public static Optional<List<Point>> fromFile(String path) {
+        if(path == null || path.length() == 0) {
+            return Optional.empty();
+        }
+        Pattern pat = Pattern.compile("[-]?\\d+\\.\\d+");
+        int index = 0;
+        List<Integer> linesIndexex = new ArrayList<>();
+        for(char s : path.toCharArray() ){
+            if( s ==  10) {                      // if s is
+                linesIndexex.add(path.indexOf(s));
+            }
+        }
+        List<String> lines = new ArrayList<>();
+        lines.add(path.substring(0,linesIndexex.get(0)));              // first element is the begining untill the first new line
+        for(int i = 1; i< linesIndexex.size(); i++){                   //generate the lines
+            String elem = path.substring(path.indexOf(linesIndexex.get(i-1)+1), path.indexOf(i));
+            lines.add(elem);
+        }
+        return fromString(lines);
+    }
+}

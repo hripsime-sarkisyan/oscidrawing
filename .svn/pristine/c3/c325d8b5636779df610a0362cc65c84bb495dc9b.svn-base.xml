@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="5d7819c3-28f2-413a-ac9f-6d279c54c512" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/src/de/uniwue/jpp/oscidrawing/visualization/SignalTimePlotter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/de/uniwue/jpp/oscidrawing/visualization/SignalTimePlotter.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ProjectId" id="2EOwAMS0zPAbkGofIIZs6VcjTpX" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../PABS1" />
+    <property name="project.structure.last.edited" value="Project" />
+    <property name="project.structure.proportion" value="0.0" />
+    <property name="project.structure.side.proportion" value="0.0" />
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SvnConfiguration" cleanupOnStartRun="true">
+    <configuration>C:\Users\sarki\AppData\Roaming\Subversion</configuration>
+    <supportedVersion>125</supportedVersion>
+  </component>
+  <component name="SvnFileUrlMappingImpl">
+    <option name="myMappingRoots">
+      <list>
+        <SvnCopyRootSimple>
+          <option name="myVcsRoot" value="C:\Users\sarki\Documents\PABS PP\oscidrawing" />
+          <option name="myCopyRoot" value="C:\Users\sarki\Documents\PABS PP\oscidrawing" />
+        </SvnCopyRootSimple>
+      </list>
+    </option>
+    <option name="myMoreRealMappingRoots">
+      <list>
+        <SvnCopyRootSimple>
+          <option name="myVcsRoot" value="C:\Users\sarki\Documents\PABS PP\oscidrawing" />
+          <option name="myCopyRoot" value="C:\Users\sarki\Documents\PABS PP\oscidrawing" />
+        </SvnCopyRootSimple>
+      </list>
+    </option>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5d7819c3-28f2-413a-ac9f-6d279c54c512" name="Changes" comment="" />
+      <created>1662479794214</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1662479794214</updated>
+    </task>
+    <task id="LOCAL-00001" summary="first test">
+      <created>1662501341538</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1662501341538</updated>
+    </task>
+    <task id="LOCAL-00002" summary="AudioExporter">
+      <created>1662502423475</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1662502423475</updated>
+    </task>
+    <task id="LOCAL-00003" summary="getValueAt()">
+      <created>1662503615710</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1662503615710</updated>
+    </task>
+    <task id="LOCAL-00004" summary="2nd version of writeChannelToFile()">
+      <created>1662504004210</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1662504004210</updated>
+    </task>
+    <task id="LOCAL-00005" summary="2nd version of writeChannelToFile()">
+      <created>1662504495009</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1662504495009</updated>
+    </task>
+    <task id="LOCAL-00006" summary="writeChannelToFile() final">
+      <created>1662504944601</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1662504944601</updated>
+    </task>
+    <task id="LOCAL-00007" summary="writeChannelToFile() final">
+      <created>1662505497467</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1662505497467</updated>
+    </task>
+    <task id="LOCAL-00008" summary="path was not correct">
+      <created>1662505617406</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1662505617406</updated>
+    </task>
+    <task id="LOCAL-00009" summary="AudioExporter komplett">
+      <created>1662506481928</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1662506481928</updated>
+    </task>
+    <task id="LOCAL-00010" summary="AudioExporter komplett (ohne .raw in der 2. Methode)">
+      <created>1662506764899</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1662506764899</updated>
+    </task>
+    <task id="LOCAL-00011" summary="eine Methode von SignalTimePlotter">
+      <created>1662591127088</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1662591127088</updated>
+    </task>
+    <task id="LOCAL-00012">
+      <created>1662591472140</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1662591472140</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
+    <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="first test" />
+    <MESSAGE value="AudioExporter" />
+    <MESSAGE value="getValueAt()" />
+    <MESSAGE value="2nd version of writeChannelToFile()" />
+    <MESSAGE value="writeChannelToFile() final" />
+    <MESSAGE value="path was not correct" />
+    <MESSAGE value="AudioExporter komplett" />
+    <MESSAGE value="AudioExporter komplett (ohne .raw in der 2. Methode)" />
+    <MESSAGE value="eine Methode von SignalTimePlotter" />
+    <MESSAGE value="mit index-1 versuchen" />
+    <option name="LAST_COMMIT_MESSAGE" value="mit index-1 versuchen" />
+  </component>
+</project>

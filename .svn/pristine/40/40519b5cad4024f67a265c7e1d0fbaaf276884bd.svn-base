@@ -1,0 +1,27 @@
+import de.uniwue.jpp.oscidrawing.Signal;
+import de.uniwue.jpp.oscidrawing.generation.SignalFactory;
+import de.uniwue.jpp.oscidrawing.visualization.SignalTimePlotter;
+
+import java.awt.*;
+
+public class Main {
+    public static void main(String[] args) {
+        int width = 322;
+        int height = 145;
+        double valScale = 1.0;
+        double timeScale = 1.5;
+        Color bgcol = Color.BLACK;
+        Color axiscol = Color.WHITE;
+        SignalTimePlotter signalTimePlotter = SignalTimePlotter.createSignalTimePlotter(width,height, valScale, timeScale, bgcol, axiscol);
+        int sampleRate = 1;
+        int sampleIndex = -9;
+       // System.out.println(signalTimePlotter.sampleIndexToImageXCoord(sampleIndex, sampleRate));
+        double duration = 0.4;
+       // Signal ramp = SignalFactory.rampUp(duration, sampleRate);
+      //  int size = ramp.getSize();
+     //   System.out.println(size);
+
+        Signal appended = SignalFactory.append(SignalFactory.wave(Math::sin, 3, 2, 30), SignalFactory.rampUp(1, 30));
+        System.out.println(appended.getValueAtValid(0,1));
+    }
+}

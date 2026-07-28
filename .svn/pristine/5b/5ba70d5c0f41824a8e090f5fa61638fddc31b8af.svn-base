@@ -1,0 +1,28 @@
+package de.uniwue.jpp.oscidrawing.generation.pathutils;
+
+public class Line {
+    public Line(Point p1, Point p2) {
+        throw new UnsupportedOperationException();
+    }
+
+    public Point getStart() {
+        throw new UnsupportedOperationException();
+    }
+
+    public Point getEnd() {
+        throw new UnsupportedOperationException();
+    }
+
+    public double length() {
+        throw new UnsupportedOperationException();
+    }
+
+    public Point getPointAt(double percentage) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException();
+    }
+}

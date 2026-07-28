@@ -1,0 +1,28 @@
+package de.uniwue.jpp.oscidrawing.generation.pathutils;
+
+public class Point {
+    public Point(double x, double y) {
+        throw new UnsupportedOperationException();
+    }
+
+    public double getX() {
+        throw new UnsupportedOperationException();
+    }
+
+    public double getY() {
+        throw new UnsupportedOperationException();
+    }
+
+    public double distanceTo(Point p) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException();
+    }
+
+    public Point interpolateTo(Point p, double factor) {
+        throw new UnsupportedOperationException();
+    }
+}

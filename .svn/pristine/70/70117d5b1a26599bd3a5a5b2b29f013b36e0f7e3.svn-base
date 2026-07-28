@@ -1,0 +1,14 @@
+package de.uniwue.jpp.oscidrawing.io;
+
+import de.uniwue.jpp.oscidrawing.Signal;
+
+public class AudioExporter {
+
+    public static boolean writeChannelToFile(String path, Signal signal, int channel) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static boolean writeStereoToFiles(String path, Signal signal) {
+        throw new UnsupportedOperationException();
+    }
+}

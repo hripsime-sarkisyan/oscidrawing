@@ -1,0 +1,57 @@
+package de.uniwue.jpp.oscidrawing.io;
+
+import de.uniwue.jpp.oscidrawing.Signal;
+import de.uniwue.jpp.oscidrawing.generation.pathutils.Line;
+
+import javax.sound.sampled.*;
+import java.io.*;
+
+public class AudioExporter {
+
+    public static boolean writeChannelToFile(String path, Signal signal, int channel) {
+        if(signal.isInfinite()){
+            throw new IllegalArgumentException("the signal is infinite");
+        }
+        //2nd version
+
+        try {
+            int size = signal.getSize();
+            float[] samplepoints = new float[size];
+            FileOutputStream fileOutputStream = new FileOutputStream(path +".raw");
+            DataOutputStream outStream = new DataOutputStream(fileOutputStream);
+            for (int i = 0; i < size; i++) {
+                samplepoints[i] = (float) signal.getValueAt(channel, i);
+                outStream.writeFloat(samplepoints[i]);
+            }
+            return true;
+        }
+        catch(IOException e){
+            return false;
+        }
+
+        /*
+        //1st version
+        int size = signal.getSize();
+        float samplerate = (float) signal.getSampleRate();   // in float umwandeln, da die AudioFormat das sagt.
+        int chanelsCount = signal.getChannelCount();
+        AudioFormat audioFormat = new AudioFormat(samplerate, size, chanelsCount, false, true);
+        InputStream inputStream = InputStream.nullInputStream();
+        AudioInputStream stream = new AudioInputStream(inputStream, audioFormat,size);
+        File outputFile = new File(path + ".raw");
+        // Link for info about Raw audioFormat:  https://en.wikipedia.org/wiki/Raw_image_format
+        AudioFileFormat.Type type = new AudioFileFormat.Type(".raw", "raw");
+        try{
+            int audioStream = AudioSystem.write(stream, type, outputFile);
+        }
+        catch(IOException | IllegalArgumentException e) {
+            return false;
+        }
+        return true;
+         */
+
+    }
+
+    public static boolean writeStereoToFiles(String path, Signal signal) {
+        throw new UnsupportedOperationException();
+    }
+}

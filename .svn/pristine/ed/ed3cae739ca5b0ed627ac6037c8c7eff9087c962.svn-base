@@ -1,0 +1,72 @@
+package de.uniwue.jpp.oscidrawing.visualization;
+
+import java.awt.*;
+import java.awt.color.ColorSpace;
+import java.awt.image.BufferedImage;
+import java.awt.image.ColorModel;
+import java.awt.image.IndexColorModel;
+
+import de.uniwue.jpp.oscidrawing.Signal;
+
+public interface SignalTimePlotter {
+
+    public int sampleIndexToImageXCoord(int sampleIndex, int sampleRate);
+
+    public int signalValToImageYCoord(double val);
+
+    public void drawSignalAt(Signal signal, int channel, int index, Color col);
+
+    public void drawSignal(Signal signal, int channel, Color col);
+
+    public void drawSignal(Signal signal, Color... colors);
+
+    public BufferedImage getImage();
+
+    public static SignalTimePlotter createSignalTimePlotter(int width, int height, double valScale, double timeScale, Color bgcol, Color axiscol) {
+        int bgcolorCode = bgcol.getRGB();
+        int axiscolorCode = axiscol.getRGB();
+        // IndexColorModel indexColorModel = new IndexColorModel();
+        BufferedImage img = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        Graphics2D ig2 = img.createGraphics();
+        ig2.setBackground(bgcol);                           // set the backround color
+        int y = height/2 + 1;                                  // if height is not a given number
+        for(int x=0; x<width; x++){                       // set the axis color in the middle
+            img.setRGB(x,y, axiscolorCode);
+        }
+        SignalTimePlotter signalTimePlotter = new SignalTimePlotter() {
+            @Override
+            public int sampleIndexToImageXCoord(int sampleIndex, int sampleRate) {
+                double in_max = sampleRate * timeScale;
+                double pxPoints = width/in_max;                    // px zwischen je 2 Punkte
+                double xCoord = (sampleIndex-1) * pxPoints;             // x Position
+                return (int)xCoord + 1;
+            }
+
+            @Override
+            public int signalValToImageYCoord(double val) {
+                return 0;
+            }
+
+            @Override
+            public void drawSignalAt(Signal signal, int channel, int index, Color col) {
+
+            }
+
+            @Override
+            public void drawSignal(Signal signal, int channel, Color col) {
+
+            }
+
+            @Override
+            public void drawSignal(Signal signal, Color... colors) {
+
+            }
+
+            @Override
+            public BufferedImage getImage() {
+                return img;
+            }
+        };
+        return signalTimePlotter;
+    }
+}

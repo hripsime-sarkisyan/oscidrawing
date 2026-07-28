@@ -1,0 +1,435 @@
+package de.uniwue.jpp.oscidrawing.generation;
+
+import de.uniwue.jpp.oscidrawing.Signal;
+import de.uniwue.jpp.oscidrawing.generation.pathutils.Point;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.BiFunction;
+import java.util.function.DoubleUnaryOperator;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+public abstract class SignalFactory {
+    public static Signal fromValues(double[] signalData, int sampleRate) {
+        if(sampleRate <= 0) {
+            throw new IllegalArgumentException("the sample Rate is not positiv!");
+        }
+        Signal signal  = new Signal() {
+            @Override
+            public boolean isInfinite() {
+                return false;
+            }
+
+            @Override
+            public int getSize() {
+                return signalData.length;
+            }
+
+            @Override
+            public int getChannelCount() {
+                return 1;                           // genau einen Channel
+            }
+
+            @Override
+            public int getSampleRate() {
+                return sampleRate;
+            }
+
+            @Override
+            public double getValueAtValid(int channel, int index) {
+                return signalData[index];            //Der i-te Samplepunkt ist gleich signalData[i]
+            }
+        };
+        return signal;
+    }
+
+    public static Signal wave(DoubleUnaryOperator function, double frequency, double duration, int sampleRate) {
+        if(frequency <= 0 || duration<= 0 || sampleRate <= 0) {
+            throw new IllegalArgumentException("the arguments are not positiv");
+        }
+        Signal wave = new Signal() {
+            @Override
+            public boolean isInfinite() {
+                return false;
+            }
+
+            @Override
+            public int getSize() {
+                return (int) (sampleRate * duration);
+            }
+
+            @Override
+            public int getChannelCount() {
+                return 1;                         // genau einen Channel
+            }
+
+            @Override
+            public int getSampleRate() {
+                return sampleRate;
+            }
+
+            @Override
+            public double getValueAtValid(int channel, int index) {
+               double step = (frequency*2* Math.PI)/sampleRate ;
+               return function.applyAsDouble(index * step);
+            }
+        };
+        return wave;
+    }
+
+    public static Signal rampUp(double duration, int sampleRate) {
+        if(sampleRate<= 0 || duration <= 0) {
+            throw new IllegalArgumentException("Arguments are not positiv");
+        }
+        Signal rampe = new Signal() {
+            @Override
+            public boolean isInfinite() {
+                return false;
+            }
+
+            @Override
+            public int getSize() {
+                double size = sampleRate * duration;
+               // System.out.println(size);
+                if(size < 2){
+                    throw new IllegalArgumentException("the size is lesser than 2");
+                }
+                return (int) size;
+            }
+
+            @Override
+            public int getChannelCount() {
+                return 1;
+            }
+
+            @Override
+            public int getSampleRate() {
+                return sampleRate;
+            }
+
+            @Override
+            public double getValueAtValid(int channel, int index) {
+                int samples = getSize();
+                return (double) index / (samples-1);
+            }
+        };
+        return rampe;
+    }
+
+    public static Signal combineMonoSignals(List<Signal> signals) {
+        if(signals == null){
+            throw new NullPointerException();
+        }
+        if(signals.isEmpty()){
+            throw new IllegalArgumentException("the list is empty");
+        }
+        for(Signal signal1 : signals){
+            if(signal1.getChannelCount() != 1){
+                throw new IllegalArgumentException("the signal is not a monosignal");
+            }
+            for(Signal signal2 : signals){
+                if(signal1.getSampleRate() != signal2.getSampleRate()){
+                    throw new IllegalArgumentException("the Samplerates of signals are not the same");
+                }
+            }
+        }
+        Signal monosignalCombined = new Signal() {
+            @Override
+            public boolean isInfinite() {
+                if(getSize() == -1){
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public int getSize() {
+                List<Integer> sizes = new ArrayList<>();
+                for(Signal signal: signals){
+                    if(!signal.isInfinite()){                    // wenn die Signal endlich ist, dann hinzufuegen
+                        sizes.add(signal.getSize());
+                    }
+                }
+                if(sizes.isEmpty()){          // if all signals are endless
+                    return -1;
+                }
+                List<Integer> sortedSizes = sizes.stream().sorted().collect(Collectors.toList());  // sort the sizes
+                return sortedSizes.get(0);                                                    // get the minimum
+            }
+
+            @Override
+            public int getChannelCount() {
+                return signals.size();
+            }
+
+            @Override
+            public int getSampleRate() {                               // da alle SampleaRates gleich sein sollen
+                return signals.get(0).getSampleRate();                 // eine von Signals nehmen
+            }
+
+            @Override
+            public double getValueAtValid(int channel, int index) {
+                return signals.get(channel).getValueAtValid(0, index);
+            }
+        };
+        return monosignalCombined;
+    }
+
+    public static Signal combineMonoSignals(Signal... signals) {
+        Signal monosignalCombined = SignalFactory.combineMonoSignals(Arrays.stream(signals).toList());
+        return monosignalCombined;
+    }
+
+    public static Signal stereoFromMonos(Signal left, Signal right) {
+        Signal stereo = new Signal() {
+            @Override
+            public boolean isInfinite() {
+                return left.isInfinite() && right.isInfinite();            // only then infinite when both infinite
+            }
+
+            @Override
+            public int getSize() {
+                return Math.min(left.getSize(), right.getSize());        //the shortest
+            }
+
+            @Override
+            public int getChannelCount() {
+                return 2;
+            }
+
+            @Override
+            public int getSampleRate() {
+                if(left.getSampleRate() != right.getSampleRate()){
+                    throw new IllegalArgumentException("the sample Rates are not the same");
+                }
+                return left.getSampleRate();
+            }
+
+            @Override
+            public double getValueAtValid(int channel, int index) {
+                double value = 0;
+                if(channel == 0){
+                    value = left.getValueAtValid(0, index);
+                }
+                else if(channel == 1 ){
+                    value = right.getValueAtValid(0, index);
+                }
+                return value;
+            }
+        };
+        return stereo;
+    }
+
+    public static Signal extractChannels(Signal source, int... channels) {
+        Signal newSignal = new Signal() {
+            @Override
+            public boolean isInfinite() {
+                return source.isInfinite();               // such as the source signal
+            }
+
+            @Override
+            public int getSize() {
+                return source.getSize();                               // such as the source signal
+            }
+
+            @Override
+            public int getChannelCount() {
+                return (int)Arrays.stream(channels).count();
+            }
+
+            @Override
+            public int getSampleRate() {
+                return source.getSampleRate();
+            }
+
+            @Override
+            public double getValueAtValid(int channel, int index) {
+                if(source == null){
+                    throw new NullPointerException();
+                }
+                for (int j : channels) {
+                    if (j > source.getChannelCount() || j <= 0) {
+                        throw new IllegalArgumentException("channel " + j + " is not a valid index");
+                    }
+                }
+                // an der Stelle channels[channel] mit dem index
+                return source.getValueAtValid(Arrays.stream(channels).toArray()[channel], index);
+            }
+        };
+        return newSignal;
+    }
+
+    public static Signal circle(double frequency, double duration, int sampleRate) {
+        if(frequency <= 0 || duration<=0 || sampleRate<= 0){
+            throw new IllegalArgumentException("Arguments are not positiv");
+        }
+        DoubleUnaryOperator sinus = Math::sin;
+        DoubleUnaryOperator cosin = Math::cos;
+        Signal left = SignalFactory.wave(sinus, frequency, duration, sampleRate);
+        Signal right = SignalFactory.wave(cosin, frequency, duration, sampleRate);
+        return SignalFactory.stereoFromMonos(left, right);
+    }
+
+    public static Signal cycle(Signal signal) {
+        if(signal == null){
+            throw new NullPointerException();
+        }
+        Signal cycleSignal = new Signal() {
+            @Override
+            public boolean isInfinite() {
+                return true;
+            }
+
+            @Override
+            public int getSize() {
+                return -1;
+            }
+
+            @Override
+            public int getChannelCount() {
+                return signal.getChannelCount();
+            }
+
+            @Override
+            public int getSampleRate() {
+                return signal.getSampleRate();
+            }
+
+            @Override
+            public double getValueAtValid(int channel, int index) {
+                if(!signal.isInfinite() && index >= signal.getSize()){          // if the signal is not infinite
+                    // (index mod n), wobei n ist die Laenge des Signals        // and the index is not valid for signal
+                    int newIndex = index % signal.getSize();
+                    return signal.getValueAt(channel, newIndex);
+
+                }
+                return signal.getValueAt(channel, index);
+            }
+        };
+        return cycleSignal;
+    }
+
+    public static Signal infiniteFromValue(double value, int sampleRate) {
+        Signal infinite = new Signal() {
+            @Override
+            public boolean isInfinite() {
+                return true;
+            }
+
+            @Override
+            public int getSize() {
+                return -1;
+            }
+
+            @Override
+            public int getChannelCount() {
+                return 1;
+            }
+
+            @Override
+            public int getSampleRate() {
+                return sampleRate;
+            }
+
+            @Override
+            public double getValueAtValid(int channel, int index) {
+                if(channel != 0 && index < 0) {
+                    throw new IllegalArgumentException("the channl doesn't exist");
+                }
+                return value;
+            }
+        };
+        return infinite;
+    }
+
+    public static Signal take(int count, Signal source) {
+        if(count<=0){
+            throw new IllegalArgumentException("the count is negativ");
+        }
+        Signal shorterSignal = new Signal() {
+            @Override
+            public boolean isInfinite() {
+                return false;
+            }
+
+            @Override
+            public int getSize() {
+                return count;
+            }
+
+            @Override
+            public int getChannelCount() {
+                return source.getChannelCount();
+            }
+
+            @Override
+            public int getSampleRate() {
+                return source.getSampleRate();
+            }
+
+            @Override
+            public double getValueAtValid(int channel, int index) {
+                if(index > source.getSize() && source.getSize() <= count){
+                    return 0;
+                }
+                return source.getValueAt(channel, index);
+            }
+        };
+        return shorterSignal;
+    }
+
+    public static Signal drop(int count, Signal source) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal transform(DoubleUnaryOperator function, Signal source) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal scale(double amplitude, Signal source) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal reverse(Signal source) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal rampDown(double duration, int sampleRate) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal merge(BiFunction<Double, Double, Double> function, Signal s1, Signal s2) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal add(Signal s1, Signal s2) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal mult(Signal s1, Signal s2) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal append(List<Signal> signals) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal append(Signal... signals) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal translate(List<Double> distances, Signal signal) {
+        throw new UnsupportedOperationException();
+    }
+
+    public static Signal fromPath(List<Point> points, double frequency, int sampleRate) {
+        throw new UnsupportedOperationException();
+    }
+
+    /* Optional */
+    public static Signal myCoolSignal() {
+        return null;
+    }
+}
